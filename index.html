@@ -347,6 +347,62 @@
   .note-ok { background: #f0fdf4; border-color: #bbf7d0; }
   .note-ok h3 { color: var(--ok); }
 
+  /* GOST Screenshots */
+  .gost-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 14px;
+  }
+  .gost-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .gost-card h4 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .gost-card p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .gost-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: zoom-in;
+    transition: transform 0.15s;
+  }
+  .gost-card img:hover { transform: scale(1.01); }
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.86);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 92vh;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+
   footer {
     margin-top: 22px;
     text-align: center;
@@ -458,7 +514,7 @@
   </section>
 
   <!-- Инженерные выводы -->
-  <section class="notes-grid">
+  <section class="notes-grid" style="margin-bottom:16px;">
     <div class="note-box note-bad">
       <h3>Почему нельзя сделать 1200 мм «в лоб» и оставить старый каркас</h3>
       <ul>
@@ -469,11 +525,12 @@
     </div>
 
     <div class="note-box note-info">
-      <h3>Единственный рабочий вариант на 1200 мм (Вариант 1)</h3>
+      <h3>Единственный рабочий вариант на 1200 мм (Вариант 1) + углы R50 и крючки</h3>
       <ul>
         <li><strong>Боковые опоры (цвет RAL 5024) сохраняются полностью</strong> и сдвигаются почти в край столешницы (свес 7 мм вместо 52 мм — как в конструкциях типа СЛУБ-С-1200).</li>
-        <li>Изготавливается новая перфорированная рама <b>1110 мм</b> (RAL 7035) и зауженная укороченная тумба <b>196×280 мм</b> (внутри 164 мм под круглую лабораторную мойку Ø135 мм; сдвинута назад на 134 мм, не мешает коленям).</li>
-        <li>Просвет достигает <b>457 мм</b>: <b>проходит профильный ГОСТ 18314-93 (≥ 450 мм)</b>, стулья 428–433 мм задвигаются (зазор 24–29 мм). Требование ≥ 500 мм по ГОСТ 35278-2025 при ширине 1200 мм с центральной тумбой математически невыполнимо (500×2 + 80 = 1080 → на тумбу остаётся 120 мм &lt; Ø135 мм мойки).</li>
+        <li><strong>Скруглённые углы 2R-50:</strong> на расстоянии 7 мм от края дуга R50 уходит на y = 24,5 мм, а передний торец лапы опоры стоит на y = 33 мм → <b>опора НЕ торчит (запас +8,5 мм внутрь)</b>.</li>
+        <li><strong>Внимание — крючки для сумок!</strong> Наружные крючки выступают от опоры на 26,2 мм: при свесе 7 мм они <b>выступят за край столешницы на +19,2 мм</b> с каждой стороны (нужно срезать и подкрасить либо перенести).</li>
+        <li>Изготавливается новая рама <b>1110 мм</b> и зауженная тумба <b>196×280 мм</b> (внутри 164 мм под мойку Ø135 мм) → просвет <b>457 мм</b> (<b>ГОСТ 18314-93 OK</b>; требование ≥ 500 мм ГОСТ 35278-2025 при 1200 мм с центральной тумбой математически невыполнимо).</li>
       </ul>
     </div>
 
@@ -481,11 +538,40 @@
       <h3>Альтернатива минимальной стоимости (Вариант 3 — 1314 мм)</h3>
       <ul>
         <li>Если достаточно расширить проходы на <b>~90 мм с каждого стола</b> (до <b>~270 мм</b> суммарно на 3 рядах кабинета), можно уменьшить только столешницу до <b>1314×604 мм</b> и задний бортик до <b>1310 мм</b> (свес по 7 мм).</li>
-        <li><strong>Весь металлокаркас (опоры + рама 1220 мм), тумба, боковые бортики, мойка и кран остаются прежними.</strong></li>
+        <li><strong>Весь металлокаркас (опоры + рама 1220 мм), тумба, боковые бортики, мойка и кран остаются прежними</strong> (кроме доработки наружных крючков).</li>
         <li>Просвет для ног сохраняется на уровне <b>494 мм</b>, стулья задвигаются свободно (+61…+66 мм).</li>
       </ul>
     </div>
   </section>
+
+  <!-- Скриншоты из официальных ГОСТ РФ -->
+  <section class="card">
+    <div class="card-title">
+      <span>Выдержки из официальных ГОСТ РФ (первоисточники — нажмите для увеличения)</span>
+      <span class="card-meta">ГОСТ 35278-2025 (табл. 2, стр. 4–5) · ГОСТ 18314-93 (табл. 2, стр. 2–3)</span>
+    </div>
+    <div class="gost-grid">
+      <div class="gost-card">
+        <h4>ГОСТ 35278-2025 · Таблица 2 (стр. 4–5) — норма ≥ 500 мм</h4>
+        <p>Красным выделена строка «Расстояние между опорами на одного обучающегося»: для групп <b>1–4</b> указано <b>500⁴⁾</b> (сноска 4: по согласованию до 450 мм), для групп <b>5, 6, 7</b> — строго <b>500 мм без сноски 4</b>.</p>
+        <img src="img/GOST_35278-2025_tab2_500mm.png" alt="ГОСТ 35278-2025 Таблица 2 — 500 мм и сноска 4" onclick="openLb(this.src)" />
+      </div>
+      <div class="gost-card">
+        <h4>ГОСТ 18314-93 · Таблица 2 (стр. 3) — лабораторные столы, b2 ≥ 450 мм</h4>
+        <p>Профильный действующий в РФ стандарт на лабораторные ученические столы: зелёным выделена обязательная норма <b>b2 ≥ 450 мм</b> (гр. 5–6), синим — обязательный п. 5 (раковины и краны <b>≥ 230 мм</b> от края).</p>
+        <img src="img/GOST_18314-93_p3_b2_450mm.png" alt="ГОСТ 18314-93 Таблица 2 — b2 >= 450 мм и п.5 >= 230 мм" onclick="openLb(this.src)" />
+      </div>
+      <div class="gost-card">
+        <h4>ГОСТ 18314-93 · Таблица 2 (стр. 2) — чертёж и высоты h1–h4</h4>
+        <p>Схема измерения пространства для ног (h1, h2, h3, h4, t1, t2, t3, b1, b2) и значения для ростовых групп 4, 5, 6 (h1 ≥ 760 мм для группы 6).</p>
+        <img src="img/GOST_18314-93_p2_tab2.png" alt="ГОСТ 18314-93 Таблица 2 — высоты h1, h2, h3, h4" onclick="openLb(this.src)" />
+      </div>
+    </div>
+  </section>
+
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
+    <img id="lbImg" src="" alt="Увеличенный скриншот ГОСТ" />
+  </div>
 
   <footer>
     Нормативная база РФ: ГОСТ 18314-93 (столы ученические лабораторные, пп. 2, 3, 5, 6 — обязательные; действует в РФ) ·
@@ -602,7 +688,12 @@ function render() {
   });
 
   // Chair presets sync
-  document.querySelectorAll('.preset-btn').forEach(btn => {
+  function openLb(src) {
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+document.querySelectorAll('.preset-btn').forEach(btn => {
     btn.classList.toggle('active', parseInt(btn.dataset.w, 10) === chairW);
   });
   document.getElementById('chairRange').value = chairW;
@@ -738,8 +829,13 @@ function render() {
   sp.innerHTML = '';
   const py = mm => 345 - mm;
 
-  sp.appendChild(el('rect', {
-    x: -halfW, y: py(604), width: v.W, height: 604, rx: 22,
+  // Столешница с точным скруглением передних углов R50 (задние углы прямые под бортики!)
+  const R = 50;
+  const topPath = `M ${-halfW} ${py(604)} L ${halfW} ${py(604)} L ${halfW} ${py(R)} ` +
+                  `A ${R} ${R} 0 0 1 ${halfW - R} ${py(0)} L ${-halfW + R} ${py(0)} ` +
+                  `A ${R} ${R} 0 0 1 ${-halfW} ${py(R)} Z`;
+  sp.appendChild(el('path', {
+    d: topPath,
     fill: '#f1f5f9', stroke: '#475569', 'stroke-width': 2.5
   }));
   // Бортики
@@ -748,10 +844,27 @@ function render() {
   sp.appendChild(el('rect', { x: halfW - 16, y: py(604), width: 16, height: 402, fill: '#cbd5e1', stroke: '#64748b', 'stroke-width': 1 }));
   // Царга (Y = 430..450)
   sp.appendChild(el('rect', { x: -halfR, y: py(450), width: v.rama, height: 20, fill: '#94a3b8', stroke: '#475569', 'stroke-width': 1.2 }));
-  // Опоры (лапа 50..550)
-  [-halfR - opW, halfR].forEach(ox => {
-    sp.appendChild(el('rect', { x: ox, y: py(550), width: opW, height: 500, fill: '#6096ba', stroke: '#1e3a5f', 'stroke-width': 2 }));
+  // Опоры: реальное положение лапы 500 мм — от Y=33 до Y=533 (запас до дуги R50 при свесе 7 мм = +8,5 мм!)
+  [-halfR - opW, halfR].forEach((ox, idx) => {
+    sp.appendChild(el('rect', { x: ox, y: py(533), width: opW, height: 500, fill: '#6096ba', stroke: '#1e3a5f', 'stroke-width': 2 }));
+    // Наружный крючок для сумок (вылет 26,2 мм от наружной грани опоры)
+    const hookOut = 26.2;
+    const hookProtrudes = hookOut > sves;
+    const hx = idx === 0 ? ox - hookOut : ox + opW;
+    sp.appendChild(el('rect', {
+      x: hx, y: py(320), width: hookOut, height: 28, rx: 4,
+      fill: hookProtrudes ? '#dc2626' : '#64748b', stroke: hookProtrudes ? '#7f1d1d' : '#334155', 'stroke-width': 1.6
+    }));
+    if (hookProtrudes && idx === 1) {
+      sp.appendChild(el('text', {
+        x: hx + 14, y: py(356), 'text-anchor': 'start', fill: '#dc2626', 'font-size': 21, 'font-weight': '700'
+      }, `Крючок +${(hookOut - sves).toFixed(0)} мм!`));
+    }
   });
+  // Подпись R50 в левом переднем углу
+  sp.appendChild(el('text', {
+    x: -halfW - 12, y: py(22), 'text-anchor': 'end', fill: '#0369a1', 'font-size': 21, 'font-weight': '600'
+  }, sves >= 3 ? 'R50 (лапа внутри)' : 'R50 (лапа торчит!)'));
 
   // Центральная тумба (примыкает к царге Y=430, идёт вперёд на v.tumbaD)
   const tFront = 430 - v.tumbaD;
@@ -876,6 +989,11 @@ function render() {
     `;
     tbody.appendChild(tr);
   });
+}
+
+function openLb(src) {
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
 }
 
 document.querySelectorAll('.preset-btn').forEach(btn => {
